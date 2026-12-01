@@ -81,6 +81,7 @@
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#">Monte Carlo NBA</a>
+  <a href="tracker/">2026–27 tracker</a>
   <a href="#results">Results</a>
   <a href="#standings">Standings</a>
   <a href="#mvp">MVP</a>
@@ -95,6 +96,7 @@
   <p class="lede">A forecasting pipeline that learns player minutes and scoring, turns projected rotations into game win probabilities, and runs thousands of seeded season simulations. Every model is evaluated chronologically, with no future information in any forecast.</p>
   <div class="btns">
     <a class="btn primary" href="https://github.com/DMadan54/Monte-Carlo-NBA-Season-Simulator-ML">View the code</a>
+    <a class="btn" href="tracker/">Live 2026–27 accuracy tracker</a>
     <a class="btn" href="https://github.com/DMadan54/Monte-Carlo-NBA-Season-Simulator-ML/blob/main/docs/MODEL_CARD.md">Read the model card</a>
   </div>
 </header>
@@ -172,7 +174,7 @@
         <li>Simulated standings are still compressed toward the middle. Nominal 90% intervals covered 80.4% of teams across the multi-cutoff study.</li>
         <li>No injury, availability or dated transaction data. Coaching effects are blocked until dated coaching assignments are available.</li>
         <li>Box-score profiles are proxies, not isolated player impact. This is not RAPM, EPM or DARKO.</li>
-        <li>The 2026–27 preseason forecast is blocked: the official schedule snapshot has 30 unassigned NBA Cup games, and they are not guessed.</li>
+        <li>The 2026–27 standings forecast covers the 1,200 named schedule games only: 30 NBA Cup games were unassigned in the official schedule and are not guessed. The <a href="tracker/">tracker</a> runs the team-only model, not the player-aware one.</li>
       </ul>
     </div>
     <div>

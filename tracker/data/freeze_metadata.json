@@ -1,0 +1,173 @@
+{
+ "created_at_utc": "2026-12-01T11:32:36+00:00",
+ "forecast_as_of": "2026-10-20",
+ "season": "2026-27",
+ "n_sims": 10000,
+ "seed": 2027,
+ "mode": "Retrospective preseason forecast: inputs limited to data available before 2026-10-20, but generated after the season had started.",
+ "schedule_games": 1200,
+ "schedule_note": "Official schedule dated 2026-08-13 names 1,200 games (80 per team); 30 NBA Cup/TBD games were unassigned and are not simulated.",
+ "frozen_features": "Elo and rest days only; rolling form is unknown before tip-off and imputed.",
+ "sources": {
+  "team_game_logs_combined.parquet": "50eb0dd60cf8a2295979a47286380369d0de75937ef3db3ad433a48ba5ea05ec",
+  "team_game_logs_2025-26.parquet": "921687dc1583aa103fef6e7cf71d0eaed32e19e27518cc385e31bea40a475acc",
+  "schedule_2026-27.parquet": "822e2c87420b0bac4414a9a23731e7b8b7a15e3427964e2adec9a71f0b5b955d"
+ },
+ "reference_holdout": {
+  "season": "2025-26",
+  "trained_through": "2025-04-13",
+  "model": {
+   "games": 1230,
+   "log_loss": 0.5980172648673853,
+   "brier": 0.2056255108895875,
+   "accuracy": 0.6788617886178862,
+   "calibration_ece": 0.016090095353931366,
+   "calibration_bins": [
+    {
+     "bin": 0,
+     "games": 1,
+     "predicted": 0.06400818890736949,
+     "observed": 0.0
+    },
+    {
+     "bin": 1,
+     "games": 34,
+     "predicted": 0.1596487818842429,
+     "observed": 0.11764705882352941
+    },
+    {
+     "bin": 2,
+     "games": 107,
+     "predicted": 0.24813819754127572,
+     "observed": 0.22429906542056074
+    },
+    {
+     "bin": 3,
+     "games": 131,
+     "predicted": 0.35559004013217643,
+     "observed": 0.3511450381679389
+    },
+    {
+     "bin": 4,
+     "games": 188,
+     "predicted": 0.4494839105722789,
+     "observed": 0.425531914893617
+    },
+    {
+     "bin": 5,
+     "games": 218,
+     "predicted": 0.5546621540359362,
+     "observed": 0.555045871559633
+    },
+    {
+     "bin": 6,
+     "games": 210,
+     "predicted": 0.6545850955023162,
+     "observed": 0.638095238095238
+    },
+    {
+     "bin": 7,
+     "games": 192,
+     "predicted": 0.7454283428022643,
+     "observed": 0.765625
+    },
+    {
+     "bin": 8,
+     "games": 126,
+     "predicted": 0.844895661030767,
+     "observed": 0.8253968253968254
+    },
+    {
+     "bin": 9,
+     "games": 23,
+     "predicted": 0.9225408268239268,
+     "observed": 0.9565217391304348
+    }
+   ]
+  },
+  "elo": {
+   "games": 1230,
+   "log_loss": 0.6222793574217388,
+   "brier": 0.2122340821545185,
+   "accuracy": 0.6886178861788618,
+   "calibration_ece": 0.07032614090742874,
+   "calibration_bins": [
+    {
+     "bin": 0,
+     "games": 23,
+     "predicted": 0.0696082148580411,
+     "observed": 0.08695652173913043
+    },
+    {
+     "bin": 1,
+     "games": 84,
+     "predicted": 0.15004989648369493,
+     "observed": 0.20238095238095238
+    },
+    {
+     "bin": 2,
+     "games": 86,
+     "predicted": 0.2514435166191849,
+     "observed": 0.32558139534883723
+    },
+    {
+     "bin": 3,
+     "games": 112,
+     "predicted": 0.34949755840021096,
+     "observed": 0.36607142857142855
+    },
+    {
+     "bin": 4,
+     "games": 124,
+     "predicted": 0.4549800685352021,
+     "observed": 0.3548387096774194
+    },
+    {
+     "bin": 5,
+     "games": 132,
+     "predicted": 0.5496979846905566,
+     "observed": 0.5454545454545454
+    },
+    {
+     "bin": 6,
+     "games": 147,
+     "predicted": 0.6572318961162513,
+     "observed": 0.6326530612244898
+    },
+    {
+     "bin": 7,
+     "games": 166,
+     "predicted": 0.7507673945160671,
+     "observed": 0.6445783132530121
+    },
+    {
+     "bin": 8,
+     "games": 190,
+     "predicted": 0.8476720293674516,
+     "observed": 0.7315789473684211
+    },
+    {
+     "bin": 9,
+     "games": 166,
+     "predicted": 0.9409540858824446,
+     "observed": 0.8373493975903614
+    }
+   ]
+  },
+  "home_rate": {
+   "games": 1230,
+   "log_loss": 0.6872663010446911,
+   "brier": 0.24706501477118792,
+   "accuracy": 0.5544715447154471,
+   "calibration_ece": 0.005671327434988993,
+   "calibration_bins": [
+    {
+     "bin": 5,
+     "games": 1230,
+     "predicted": 0.5601428721504361,
+     "observed": 0.5544715447154471
+    }
+   ]
+  }
+ }
+}

@@ -103,7 +103,9 @@ def add_basic_fields(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def add_rolling_features(df: pd.DataFrame) -> pd.DataFrame:
+def add_rolling_features(df: pd.DataFrame, initial_elo: dict | None = None) -> pd.DataFrame:
+    """Add past-only team features. ``initial_elo`` optionally continues Elo from a saved
+    pre-season state (team id -> rating) instead of starting every team at 1500."""
     df = df.copy()
     grouped = df.groupby(["TEAM_ID", "SEASON_YEAR"])
 
@@ -152,11 +154,12 @@ def add_rolling_features(df: pd.DataFrame) -> pd.DataFrame:
             df.loc[mask, col] = np.nan
 
     # Compute Elo ratings (persistent, not windowed)
-    df = compute_elo_ratings(df)
+    df = compute_elo_ratings(df, initial_elo)
     return df
 
 
-def compute_elo_ratings(df: pd.DataFrame) -> pd.DataFrame:
+def compute_elo_ratings(df: pd.DataFrame, initial_ratings: dict | None = None,
+                        final_ratings: dict | None = None) -> pd.DataFrame:
     """Compute simple Elo ratings for each team across the full history.
 
     The rating is updated after every game using a K‑factor, a margin‑of‑victory multiplier,
@@ -174,7 +177,7 @@ def compute_elo_ratings(df: pd.DataFrame) -> pd.DataFrame:
         # Use a simple log‑based multiplier; ensure at least 1.0
         return max(1.0, np.log(abs(point_diff) + 1.0))
 
-    ratings = {}
+    ratings = dict(initial_ratings or {})
     pre_game_ratings = {}
 
     # Extract unique games sorted by date to update ratings exactly once per game
@@ -212,6 +215,8 @@ def compute_elo_ratings(df: pd.DataFrame) -> pd.DataFrame:
     # Map the pre-game ratings back to both rows for each game
     df["ELO_RATING"] = [pre_game_ratings[(g, t)] for g, t in zip(df["GAME_ID"], df["TEAM_ID"])]
     df["OPP_ELO_RATING"] = [pre_game_ratings[(g, t)] for g, t in zip(df["GAME_ID"], df["OPP_TEAM_ID"])]
+    if final_ratings is not None:
+        final_ratings.update(ratings)  # Post-final-game state, for continuing in a later run.
 
     test_elo_leakage(df)
 
