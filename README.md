@@ -2,6 +2,11 @@
 
 A Python portfolio project developing independently trained player and game models for NBA forecasting. The pipeline combines causal player profiles, learned minutes/scoring forecasts, chronological validation, and reproducible Monte Carlo roster scenarios.
 
+**Live pages**
+
+- [Project site](https://dmadan54.github.io/Monte-Carlo-NBA-Season-Simulator-ML/): results, standings scenario, MVP holdout and method.
+- [2026–27 accuracy tracker](https://dmadan54.github.io/Monte-Carlo-NBA-Season-Simulator-ML/tracker/): updated daily. It logs the frozen team-only model's pre-tip-off probabilities and scores them against real results, and compares the standings with a preseason forecast. See [tracker/README.md](tracker/README.md) for how it works and its limits.
+
 ## Implemented
 
 - Cached NBA team/player logs and validated player-game data contracts.
