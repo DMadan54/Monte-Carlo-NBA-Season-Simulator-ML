@@ -5,7 +5,10 @@ on:
     branches: [main]
     paths: ["site/**", ".github/workflows/pages.yml"]
   schedule:
-    - cron: "0 14 * * *" # 09:00 US Eastern (EST), before the earliest tip-offs
+    # GitHub often starts scheduled runs hours late, so run several times before evening
+    # tip-offs (UTC = EST + 5). Each run only logs predictions for games not yet logged, and
+    # a game that has already started is recorded as backfill, never live.
+    - cron: "17 13,16,19,22 * * *"
   workflow_dispatch:
 
 permissions:
@@ -22,8 +25,10 @@ jobs:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+        with:
+          ref: main # the latest tip, not the commit the (possibly delayed) run was queued on
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -36,7 +41,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tracker/data site/tracker/data.json
           git diff --cached --quiet || git commit -m "Update 2026-27 tracker data"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
 
   deploy:
     needs: update-tracker
@@ -44,14 +50,22 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.first_attempt.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      # Pages deploys fail intermittently ("Deployment failed, try again later", or the
+      # artifact not yet visible), so retry once after a pause.
+      - id: first_attempt
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - if: steps.first_attempt.outcome == 'failure'
+        run: sleep 60
+      - id: retry
+        if: steps.first_attempt.outcome == 'failure'
+        uses: actions/deploy-pages@v5

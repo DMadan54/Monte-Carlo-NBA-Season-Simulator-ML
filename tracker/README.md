@@ -8,7 +8,7 @@ Daily comparison of the project's frozen team-only game model with the real 2026
 | --- | --- | --- |
 | Freeze model, preseason Elo and preseason forecast (once) | Local, needs `data/raw` caches | `.venv/Scripts/python.exe -m tracker.freeze` |
 | Check ESPN rows against stats.nba.com | Local | `.venv/Scripts/python.exe -m tracker.validate_espn` |
-| Fetch results, log and score predictions, re-simulate, write `site/tracker/data.json` | GitHub Actions, 14:00 UTC daily (`.github/workflows/pages.yml`) | `python -m tracker.update` |
+| Fetch results, log and score predictions, re-simulate, write `site/tracker/data.json` | GitHub Actions at 13:17, 16:17, 19:17 and 22:17 UTC (`.github/workflows/pages.yml`) | `python -m tracker.update` |
 
 The daily job needs only `tracker/requirements.txt` (NumPy, pandas, requests). The model is stored as JSON coefficients (`data/model.json`) and checked against scikit-learn when frozen.
 
@@ -25,4 +25,4 @@ The daily job needs only `tracker/requirements.txt` (NumPy, pandas, requests). T
 
 ## Limitations
 
-The player-aware model is not run here because it needs player logs and local caches. The model knows no injuries or transactions. Standings cover the named schedule only (80 games per team). Week-level accuracy over a few dozen games is mostly noise.
+The player-aware model is not run here because it needs player logs and local caches. The model knows no injuries or transactions. Standings cover the named schedule only (80 games per team). Week-level accuracy over a few dozen games is mostly noise. GitHub can start scheduled runs hours late; a game first logged after its tip-off is recorded as backfill, so it never counts as live.
